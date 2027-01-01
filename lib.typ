@@ -317,6 +317,17 @@
 
   set ref(supplement: (it)=>{lower(it.supplement)}) if lowercase-references
 
+  // References to chapters and appendices without the trailing dot of the
+  // heading number ("Chapter 6" instead of "Chapter 6.")
+  show ref: it => {
+    if it.element != none and it.element.func() == heading and it.element.level == 1 {
+      show regex("\b(\d+|[A-Z])\.$"): n => n.text.trim(".", at: end)
+      it
+    } else {
+      it
+    }
+  }
+
   
   set math.equation(numbering: num =>
     numbering("(1.1)", counter(heading).get().first(), num)
