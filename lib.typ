@@ -436,6 +436,7 @@
       //set par(justify: false)
       counter(figure.where(kind: image)).update(0)
       counter(figure.where(kind: table)).update(0)
+      counter(figure.where(kind: raw)).update(0)
       counter(math.equation).update(0)
       if (heading-style == 0){
         context{
